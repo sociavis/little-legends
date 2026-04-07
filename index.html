@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Legends | Balance & Boost Racing at MX207</title>
+<meta name="description" content="Little Legends race nights for kids ages 2-8. Balance bikes, Stacyc bikes, and PeeWee 50s at MX207 in Lyman, Maine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #a8ff00;
+    --lime-dim: #7acc00;
+    --cyan: #00d4ff;
+    --red: #ff4444;
+    --bg: #050505;
+    --bg-card: #0d0d0d;
+    --bg-card-alt: #111111;
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,0.5);
+    --text-dimmer: rgba(255,255,255,0.3);
+    --border: rgba(255,255,255,0.06);
+    --font: 'Chakra Petch', sans-serif;
+    --mono: 'Share Tech Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: var(--font);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ============================
+     GLOBAL UTILITIES
+  ============================ */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--lime);
+    opacity: 0.7;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--lime), #d4ff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ============================
+     HERO
+  ============================ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      url('photos/KidsNightOct7_-1.jpg') center center / cover no-repeat;
+    filter: brightness(0.25) contrast(1.1);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.1) 40%, rgba(5,5,5,0.8) 80%, var(--bg) 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 24px;
+  }
+
+  .hero-logo {
+    width: min(520px, 80vw);
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 40px rgba(168,255,0,0.3));
+  }
+
+  .hero-subtitle {
+    font-family: var(--mono);
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--lime), var(--lime-dim));
+    color: #050505;
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    transition: filter 0.2s;
+  }
+
+  .hero-cta:hover { filter: brightness(1.15); }
+
+  .hero-cta svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: bobble 2s ease-in-out infinite;
+  }
+
+  .scroll-hint span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+  }
+
+  .scroll-hint svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--lime);
+    opacity: 0.5;
+  }
+
+  @keyframes bobble {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ============================
+     INFO STRIP
+  ============================ */
+  .info-strip {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .info-strip .container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .info-item {
+    padding: 28px 20px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .info-item:last-child { border-right: none; }
+
+  .info-item .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lime);
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .info-item .value {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* ============================
+     ABOUT SECTION
+  ============================ */
+  .about {
+    position: relative;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .about-text p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .class-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .class-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .class-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+
+  .class-icon.bb { background: rgba(168,255,0,0.12); color: var(--lime); border: 1px solid rgba(168,255,0,0.25); }
+  .class-icon.st { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.25); }
+  .class-icon.mx { background: rgba(255,68,68,0.1); color: var(--red); border: 1px solid rgba(255,68,68,0.25); }
+
+  .class-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .class-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* ============================
+     SCHEDULE SECTION
+  ============================ */
+  .schedule {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .schedule-legend {
+    display: flex;
+    gap: 24px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .legend-dot.bb { background: var(--lime); }
+  .legend-dot.st { background: var(--cyan); }
+  .legend-dot.mx { background: var(--red); }
+
+  /* Schedule table */
+  .schedule-table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sched-row {
+    display: grid;
+    grid-template-columns: 80px 140px 1fr 200px;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .sched-row:hover {
+    background: rgba(168,255,0,0.03);
+  }
+
+  .sched-row:last-child { border-bottom: none; }
+
+  .sched-round {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dimmer);
+    letter-spacing: 2px;
+  }
+
+  .sched-date {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--lime);
+  }
+
+  .sched-day {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .sched-classes {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .sched-tag {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+  }
+
+  .sched-tag.bb {
+    background: rgba(168,255,0,0.12);
+    color: var(--lime);
+    border: 1px solid rgba(168,255,0,0.25);
+  }
+
+  .sched-tag.st {
+    background: rgba(0,212,255,0.1);
+    color: var(--cyan);
+    border: 1px solid rgba(0,212,255,0.25);
+  }
+
+  .sched-tag.mx {
+    background: rgba(255,68,68,0.1);
+    color: var(--red);
+    border: 1px solid rgba(255,68,68,0.25);
+  }
+
+  /* ============================
+     PHOTO GALLERY
+  ============================ */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 40px;
+  }
+
+  .gallery-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: brightness(0.85);
+    transition: filter 0.3s, transform 0.3s;
+  }
+
+  .gallery-grid img:hover {
+    filter: brightness(1);
+    transform: scale(1.02);
+    z-index: 2;
+    position: relative;
+  }
+
+  .gallery-grid .wide {
+    grid-column: span 2;
+    aspect-ratio: 2/1;
+  }
+
+  /* ============================
+     PRICING & INFO
+  ============================ */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .price-card:hover {
+    border-color: rgba(168,255,0,0.2);
+  }
+
+  .price-amount {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .price-card:first-child .price-amount {
+    color: var(--lime);
+  }
+
+  .price-card:last-child .price-amount {
+    color: var(--text-dim);
+  }
+
+  .price-label {
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--text-dimmer);
+    margin-top: 12px;
+  }
+
+  /* ============================
+     LOCATION / MAP
+  ============================ */
+  .location {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .location-details h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .location-details .address {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .location-details .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .detail-row .dl {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--lime);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    min-width: 100px;
+    opacity: 0.7;
+  }
+
+  .map-embed {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) invert(1) contrast(0.9) brightness(0.6);
+  }
+
+  /* ============================
+     FOOTER
+  ============================ */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    width: 280px;
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 20px;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--lime); }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dimmer);
+    letter-spacing: 2px;
+  }
+
+  /* ============================
+     RESPONSIVE
+  ============================ */
+  @media (max-width: 768px) {
+    section { padding: 56px 0; }
+
+    .info-strip .container {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .info-item {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-photo {
+      aspect-ratio: 16/9;
+      order: -1;
+    }
+
+    .sched-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 16px;
+    }
+
+    .sched-round {
+      grid-column: 1 / -1;
+    }
+
+    .sched-day {
+      text-align: right;
+    }
+
+    .sched-classes {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-grid .wide {
+      grid-column: span 2;
+    }
+
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .location-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .schedule-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .info-strip .container {
+      grid-template-columns: 1fr;
+    }
+
+    .info-item {
+      border-right: none;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid .wide {
+      grid-column: span 1;
+      aspect-ratio: 16/9;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <img src="brand/logos/little legends sample3.png" alt="Little Legends" class="hero-logo">
+      <p class="hero-subtitle">Balance & Boost Racing at MX207</p>
+      <h1 class="hero-headline">
+        Race Nights for<br><span class="gradient-text">Kids Ages 2-8</span>
+      </h1>
+      <p class="hero-desc">
+        11 rounds of balance bike, Stacyc, and PeeWee 50 racing under the lights at MX207 in Lyman, Maine. Podium interviews and awards for the top 3.
+      </p>
+      <a href="#schedule" class="hero-cta">
+        View Schedule
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ======== INFO STRIP ======== -->
+  <div class="info-strip">
+    <div class="container">
+      <div class="info-item">
+        <div class="label">Season</div>
+        <div class="value">2026</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Rounds</div>
+        <div class="value">11 Race Nights</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Ages</div>
+        <div class="value">2 - 8 Years Old</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Location</div>
+        <div class="value">MX207 &mdash; Lyman, ME</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== ABOUT ======== -->
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-label">About Little Legends</p>
+          <h2 class="section-title">Where future champions<br><span class="gradient-text">start their engines.</span></h2>
+          <p>Little Legends brings race night to the youngest riders in the sport. Held at MX207 in Lyman, Maine, these events give kids ages 2-8 the chance to rip around a real track, compete against their peers, and stand on the podium.</p>
+          <p>Classes are broken up by age across three categories. Check the schedule to see which classes race each night.</p>
+
+          <div class="class-cards">
+            <div class="class-card">
+              <div class="class-icon bb">BB</div>
+              <div>
+                <h4>Balance Bikes</h4>
+                <p>No pedals, all heart. The starting line for the littlest riders.</p>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-icon st">ST</div>
+              <div>
+                <h4>Stacyc Bikes</h4>
+                <p>Electric-powered fun. Twist and go on the MX207 track.</p>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-icon mx">MX</div>
+              <div>
+                <h4>PeeWee 50s</h4>
+                <p>Real dirt bikes, real racing. The next step for young legends.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="photos/KidsNight917_-4.jpg" alt="Kids racing at Little Legends" class="about-photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SCHEDULE ======== -->
+  <section class="schedule" id="schedule">
+    <div class="container">
+      <div class="schedule-header">
+        <div>
+          <p class="section-label">2026 Season</p>
+          <h2 class="section-title">Race <span class="gradient-text">Schedule</span></h2>
+        </div>
+        <div class="schedule-legend">
+          <div class="legend-item"><div class="legend-dot bb"></div>Balance Bikes</div>
+          <div class="legend-item"><div class="legend-dot st"></div>Stacyc</div>
+          <div class="legend-item"><div class="legend-dot mx"></div>PeeWee 50s</div>
+        </div>
+      </div>
+
+      <div class="schedule-table">
+        <div class="sched-row">
+          <span class="sched-round">RD 01</span>
+          <span class="sched-date">MAY 9</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 02</span>
+          <span class="sched-date">MAY 30</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 03</span>
+          <span class="sched-date">JUN 27</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 04</span>
+          <span class="sched-date">JUL 1</span>
+          <span class="sched-day">Wednesday</span>
+          <div class="sched-classes">
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 05</span>
+          <span class="sched-date">JUL 15</span>
+          <span class="sched-day">Wednesday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 06</span>
+          <span class="sched-date">JUL 29</span>
+          <span class="sched-day">Wednesday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 07</span>
+          <span class="sched-date">AUG 12</span>
+          <span class="sched-day">Wednesday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 08</span>
+          <span class="sched-date">SEP 26</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 09</span>
+          <span class="sched-date">OCT 10</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 10</span>
+          <span class="sched-date">OCT 17</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+        <div class="sched-row">
+          <span class="sched-round">RD 11</span>
+          <span class="sched-date">OCT 24</span>
+          <span class="sched-day">Saturday</span>
+          <div class="sched-classes">
+            <span class="sched-tag bb">BB</span>
+            <span class="sched-tag st">ST</span>
+            <span class="sched-tag mx">MX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== GALLERY ======== -->
+  <section class="gallery">
+    <div class="container">
+      <p class="section-label">Race Night Action</p>
+      <h2 class="section-title">See the <span class="gradient-text">legends</span> in action.</h2>
+
+      <div class="gallery-grid">
+        <img src="photos/KidsNight917_-21.jpg" alt="Little Legends racing" class="wide">
+        <img src="photos/JettsonFirstStacyc_-19.jpg" alt="Little Legend on Stacyc">
+        <img src="photos/KidsNight917_-71.jpg" alt="Stacyc racer">
+        <img src="photos/KidsNight_July9_-22.jpg" alt="Balance bike racing">
+        <img src="photos/KidsNight917_-45.jpg" alt="Starting line" class="wide">
+        <img src="photos/NightRide1_-131.jpg" alt="PeeWee 50 racing">
+        <img src="photos/KidsNight917_-4.jpg" alt="Balance bike racers">
+        <img src="photos/JettsonFirstStacyc_-30.jpg" alt="Young racer">
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PRICING ======== -->
+  <section class="pricing">
+    <div class="container">
+      <div style="text-align: center;">
+        <p class="section-label">Entry Fees</p>
+        <h2 class="section-title">Affordable <span class="gradient-text">race nights.</span></h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-amount">$20</div>
+          <div class="price-label">Racer Entry</div>
+          <p class="price-note">Per rider, per race night</p>
+        </div>
+        <div class="price-card">
+          <div class="price-amount">$5</div>
+          <div class="price-label">Spectator Entry</div>
+          <p class="price-note">Come cheer on your little legend</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== LOCATION ======== -->
+  <section class="location">
+    <div class="container">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Race at <span class="gradient-text">MX207</span></h2>
+
+      <div class="location-grid">
+        <div class="location-details">
+          <h3>MX207</h3>
+          <p class="address">53 Bartletts Bridge Rd.<br>Lyman, Maine 04002</p>
+
+          <div class="detail-row">
+            <span class="dl">Website</span>
+            <a href="http://www.mx207.com/LittleLegends" target="_blank" style="color: var(--lime); text-decoration: none;">www.mx207.com/LittleLegends</a>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Instagram</span>
+            <span>@MX207 &middot; @LittleLegends207</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Awards</span>
+            <span>Podium interviews &amp; trophies for top 3</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Ages</span>
+            <span>2 - 8 years old, broken up by age group</span>
+          </div>
+        </div>
+
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2910.5!2d-70.6847!3d43.5083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb29b0a8a0a0a0b%3A0x0!2s53+Bartletts+Bridge+Rd%2C+Lyman%2C+ME+04002!5e0!3m2!1sen!2sus!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <div class="container">
+      <img src="brand/logos/little legends sample3.png" alt="Little Legends" class="footer-logo">
+      <div class="footer-links">
+        <a href="http://www.mx207.com/LittleLegends" target="_blank">MX207.com</a>
+        <a href="https://instagram.com/MX207" target="_blank">@MX207</a>
+        <a href="https://instagram.com/LittleLegends207" target="_blank">@LittleLegends207</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Little Legends &middot; Balance & Boost Racing at MX207</p>
+    </div>
+  </footer>
+
+</body>
+</html>
